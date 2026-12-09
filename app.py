@@ -332,8 +332,8 @@ with left:
 
     st.caption(
         "Browser-based 3D machine visualization. "
-        "The current stock is shown as a reference cylinder; "
-        "progressive stock geometry removal is a separate simulation stage."
+        "The workpiece is displayed as a solid billet with closed end faces. "
+        "Progressive stock geometry removal is not implemented yet."
     )
 
 
