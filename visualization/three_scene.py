@@ -59,7 +59,7 @@ input[type=range]{accent-color:#15b9ad;min-width:80px;flex:1}
  <div id="hud">
   <div class="panel"><div class="brand">VIRTUAL CNC · BATLIBOI</div><div class="sub">FANUC 0i MATE-TD · TURNING SIMULATION</div></div>
   <div class="panel metrics">
-   <div class="metric"><small>SPINDLE RPM</small><b id="rpm">0</b></div>
+   <div class="metric"><small>ANIMATION RPM</small><b id="rpm">0</b></div>
    <div class="metric"><small>ACTIVE BLOCK</small><b id="block">0 / 0</b></div>
    <div class="metric"><small>TOOL X</small><b id="posx">—</b></div>
   </div>
@@ -74,6 +74,9 @@ input[type=range]{accent-color:#15b9ad;min-width:80px;flex:1}
   <span class="readout" id="progress">0%</span>
  </div>
 </div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
@@ -150,8 +153,8 @@ document.getElementById('play').onclick=()=>{if(!motions.length)return;if(seg===
 document.getElementById('reset').onclick=reset;
 document.getElementById('step').onclick=()=>{playing=false;document.getElementById('play').textContent='▶ PLAY';if(seg<motions.length){const p=posAt(seg),m=motions[seg];applyRemoval(m,p);seg++;t=0;if(seg>=motions.length){seg=motions.length-1;t=1;}rebuildForProgress(seg);renderStep();}};
 document.getElementById('speed').oninput=e=>{speed=Number(e.target.value);document.getElementById('speedlabel').textContent=speed.toFixed(2)+'×';};
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;advance(dt);if(DATA.rpm>0&&playing){spindleAngle+=dt*DATA.rpm*Math.PI*2/60;stockGroup.rotation.y=spindleAngle;chuckGroup.rotation.y=spindleAngle;}controls.update();renderer.render(scene,camera);}
-document.getElementById('rpm').textContent=Math.round(DATA.rpm||0);
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;advance(dt);if(playing){const visualRpm=DATA.rpm>0?DATA.rpm:180;spindleAngle+=dt*visualRpm*Math.PI*2/60;stockGroup.rotation.y=spindleAngle;chuckGroup.rotation.y=spindleAngle;}controls.update();renderer.render(scene,camera);}
+document.getElementById('rpm').textContent=Math.round(DATA.rpm||180);
 window.addEventListener('resize',()=>{camera.aspect=root.clientWidth/root.clientHeight;camera.updateProjectionMatrix();renderer.setSize(root.clientWidth,root.clientHeight);});
 renderStep();requestAnimationFrame(loop);
 </script>
