@@ -122,24 +122,29 @@ class BatliboiMachine:
 
         return {
 
-            "machine": self.name,
+          
+def get_machine_status(self):
 
-            "controller": self.controller_name,
+    return {
 
-            "ready": self.machine_ready,
+        "machine": self.name,
 
-            "stock_diameter": self.stock_diameter,
+        "controller_name": self.controller_name,
 
-            "stock_length": self.stock_length,
+        "ready": self.machine_ready,
 
-            "tool": self.selected_tool.name
-            if self.selected_tool else "NONE",
+        "stock_diameter": self.stock_diameter,
 
-            "coolant": self.coolant,
+        "stock_length": self.stock_length,
 
-            "spindle": self.spindle.status(),
+        "tool": self.selected_tool.name
+        if self.selected_tool else "NONE",
 
-            "controller": self.controller.status()
+        "coolant": self.coolant,
 
-        }
+        "spindle": self.spindle.status(),
+
+        "controller": self.controller.status()
+
+    }
 
