@@ -6,8 +6,7 @@ from pathlib import Path
 from core.interpreter import FANUCInterpreter
 from machine.batliboi import BatliboiMachine
 
-from visualization.scene import create_machine_scene
-from visualization.toolpath import generate_toolpath
+from visualization.three_scene import render_three_scene
 from visualization.controller_ui import render_controller_display
 
 
@@ -299,41 +298,25 @@ left, right = st.columns(
 
 
 # -------------------------------------------------
-# 3D VIEWPORT
+# 3D VIEWPORT — THREE.JS ANIMATED MACHINE
 # -------------------------------------------------
 
 with left:
 
-    st.subheader("3D MACHINING VIEW")
+    st.subheader("3D MACHINING SIMULATION")
 
-    motions = interpreter.motions
-
-    path = generate_toolpath(motions)
-
-    fig = create_machine_scene(
-
+    render_three_scene(
+        motions=interpreter.motions,
         stock_diameter=st.session_state.stock_diameter,
-
         stock_length=st.session_state.stock_length,
-
-        tool_x=status["x"],
-
-        tool_z=status["z"],
-
-        toolpath=path
-
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True,
-        key="cnc_3d_scene"
+        rpm=status["rpm"],
+        height=690
     )
 
     st.caption(
-        "Browser-based 3D machine visualization. "
-        "The workpiece is displayed as a solid billet with closed end faces. "
-        "Progressive stock geometry removal is not implemented yet."
+        "Interactive Three.js viewport: drag to orbit, scroll to zoom, "
+        "and use PLAY / PAUSE / STEP / RESET to replay the interpreted toolpath. "
+        "Stock removal is an educational approximation for external turning."
     )
 
 
