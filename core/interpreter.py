@@ -1,5 +1,6 @@
 
 from core.parser import parse_program, validate_addresses
+from core.validation import validate_block
 from core.modal_groups import (
     get_default_modal_state,
     update_modal_state
@@ -474,11 +475,32 @@ class FANUCInterpreter:
         if block is None:
             return
 
-        validation = validate_addresses(block)
+        validate_addresses(block)
+        validation = validate_block(block)
 
-        if block.errors:
+        if validation["errors"]:
+            self.errors.extend(
+                f"Block {block.line_number}: {error}"
+                for error in validation["errors"]
+            )
+            self.program_running = False
+            self.messages.append(
+                f"Execution halted at block {block.line_number}: validation error"
+            )
+            return
 
-            self.errors.extend(block.errors)
+        if validation["warnings"]:
+            self.warnings.extend(
+                f"Block {block.line_number}: {warning}"
+                for warning in validation["warnings"]
+            )
+
+        if validation["unsupported"]:
+            self.program_running = False
+            self.messages.append(
+                f"Execution halted at block {block.line_number}: unsupported command"
+            )
+            return
 
         words = block.words
 
