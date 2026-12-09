@@ -1,1 +1,232 @@
 
+{
+  "G00": {
+    "name": "Rapid Positioning",
+    "category": "Motion",
+    "description": "Moves the cutting tool at rapid traverse speed without intentional cutting.",
+    "implemented": true
+  },
+  "G01": {
+    "name": "Linear Interpolation",
+    "category": "Motion",
+    "description": "Moves the cutting tool in a straight line at programmed feed.",
+    "implemented": true
+  },
+  "G02": {
+    "name": "Circular Interpolation CW",
+    "category": "Motion",
+    "description": "Clockwise circular interpolation.",
+    "implemented": false
+  },
+  "G03": {
+    "name": "Circular Interpolation CCW",
+    "category": "Motion",
+    "description": "Counter-clockwise circular interpolation.",
+    "implemented": false
+  },
+  "G04": {
+    "name": "Dwell",
+    "category": "Miscellaneous",
+    "description": "Pauses program execution for a specified duration.",
+    "implemented": true
+  },
+  "G17": {
+    "name": "XY Plane",
+    "category": "Plane Selection",
+    "description": "Selects the XY plane.",
+    "implemented": false
+  },
+  "G18": {
+    "name": "ZX Plane",
+    "category": "Plane Selection",
+    "description": "Selects the ZX plane.",
+    "implemented": true
+  },
+  "G19": {
+    "name": "YZ Plane",
+    "category": "Plane Selection",
+    "description": "Selects the YZ plane.",
+    "implemented": false
+  },
+  "G20": {
+    "name": "Inch Input",
+    "category": "Units",
+    "description": "Selects inch programming.",
+    "implemented": true
+  },
+  "G21": {
+    "name": "Metric Input",
+    "category": "Units",
+    "description": "Selects metric programming.",
+    "implemented": true
+  },
+  "G28": {
+    "name": "Reference Return",
+    "category": "Reference",
+    "description": "Returns the machine axes to reference position.",
+    "implemented": true
+  },
+  "G32": {
+    "name": "Thread Cutting",
+    "category": "Threading",
+    "description": "Performs synchronized single-pass threading.",
+    "implemented": false
+  },
+  "G40": {
+    "name": "Tool Nose Compensation Cancel",
+    "category": "Compensation",
+    "description": "Cancels tool nose radius compensation.",
+    "implemented": false
+  },
+  "G41": {
+    "name": "Tool Nose Compensation Left",
+    "category": "Compensation",
+    "description": "Activates left tool nose radius compensation.",
+    "implemented": false
+  },
+  "G42": {
+    "name": "Tool Nose Compensation Right",
+    "category": "Compensation",
+    "description": "Activates right tool nose radius compensation.",
+    "implemented": false
+  },
+  "G50": {
+    "name": "Spindle Speed Limit",
+    "category": "Spindle",
+    "description": "Sets the maximum spindle speed limit in the supported turning configuration.",
+    "implemented": true
+  },
+  "G54": {
+    "name": "Work Offset 1",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G54.",
+    "implemented": true
+  },
+  "G55": {
+    "name": "Work Offset 2",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G55.",
+    "implemented": true
+  },
+  "G56": {
+    "name": "Work Offset 3",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G56.",
+    "implemented": true
+  },
+  "G57": {
+    "name": "Work Offset 4",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G57.",
+    "implemented": true
+  },
+  "G58": {
+    "name": "Work Offset 5",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G58.",
+    "implemented": true
+  },
+  "G59": {
+    "name": "Work Offset 6",
+    "category": "Coordinates",
+    "description": "Selects work coordinate system G59.",
+    "implemented": true
+  },
+  "G70": {
+    "name": "Finishing Cycle",
+    "category": "Canned Cycles",
+    "description": "Finishes a previously defined profile using P and Q blocks.",
+    "implemented": true
+  },
+  "G71": {
+    "name": "Longitudinal Roughing Cycle",
+    "category": "Canned Cycles",
+    "description": "Generates approximate longitudinal roughing passes.",
+    "implemented": true
+  },
+  "G72": {
+    "name": "Facing Roughing Cycle",
+    "category": "Canned Cycles",
+    "description": "Facing roughing cycle.",
+    "implemented": false
+  },
+  "G73": {
+    "name": "Pattern Repeating Cycle",
+    "category": "Canned Cycles",
+    "description": "Repeating-pattern roughing cycle.",
+    "implemented": false
+  },
+  "G74": {
+    "name": "Face Peck Drilling",
+    "category": "Canned Cycles",
+    "description": "Face drilling and pecking cycle.",
+    "implemented": false
+  },
+  "G75": {
+    "name": "Grooving Cycle",
+    "category": "Canned Cycles",
+    "description": "Simplified OD/ID grooving path generation.",
+    "implemented": true
+  },
+  "G76": {
+    "name": "Multiple Pass Threading",
+    "category": "Threading",
+    "description": "Simplified threading path visualization.",
+    "implemented": true
+  },
+  "G90": {
+    "name": "Turning Cycle",
+    "category": "Canned Cycles",
+    "description": "Single-pass OD/ID turning cycle.",
+    "implemented": false
+  },
+  "G91": {
+    "name": "Incremental Programming",
+    "category": "Coordinates",
+    "description": "Selects incremental coordinate programming.",
+    "implemented": true
+  },
+  "G92": {
+    "name": "Threading Cycle",
+    "category": "Threading",
+    "description": "Simplified threading cycle visualization.",
+    "implemented": true
+  },
+  "G94": {
+    "name": "Facing Cycle",
+    "category": "Canned Cycles",
+    "description": "Simplified single-pass facing operation.",
+    "implemented": true
+  },
+  "G95": {
+    "name": "Feed Per Revolution",
+    "category": "Feed Mode",
+    "description": "Feed per revolution in applicable controller configurations.",
+    "implemented": false
+  },
+  "G96": {
+    "name": "Constant Surface Speed",
+    "category": "Spindle",
+    "description": "Controls spindle speed using programmed surface speed.",
+    "implemented": true
+  },
+  "G97": {
+    "name": "Constant RPM",
+    "category": "Spindle",
+    "description": "Uses a fixed spindle RPM command.",
+    "implemented": true
+  },
+  "G98": {
+    "name": "Feed Per Minute",
+    "category": "Feed Mode",
+    "description": "Selects feed per minute in the applicable turning configuration.",
+    "implemented": false
+  },
+  "G99": {
+    "name": "Feed Per Revolution",
+    "category": "Feed Mode",
+    "description": "Selects feed per revolution.",
+    "implemented": true
+  }
+}
+
