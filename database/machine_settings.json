@@ -1,1 +1,65 @@
 
+{
+  "machine": {
+    "manufacturer": "BATLIBOI",
+    "machine_type": "CNC Turning Centre",
+    "controller": "FANUC Series 0i Mate-TD",
+    "simulation_mode": true
+  },
+  "units": {
+    "default": "MM",
+    "inch_conversion": 25.4
+  },
+  "axis": {
+    "x_axis": "X",
+    "z_axis": "Z",
+    "diameter_programming": true,
+    "x_min": 0.0,
+    "x_max": 300.0,
+    "z_min": -500.0,
+    "z_max": 100.0
+  },
+  "spindle": {
+    "default_rpm": 800,
+    "maximum_rpm": 2000,
+    "minimum_rpm": 0,
+    "default_direction": "STOP"
+  },
+  "feed": {
+    "default_feed": 0.2,
+    "default_mode": "G99",
+    "maximum_feed": 10.0
+  },
+  "stock": {
+    "default_diameter": 52.0,
+    "default_length": 80.0,
+    "default_material": "Mild Steel",
+    "default_color": "#A6ABB2"
+  },
+  "tool": {
+    "default_tool_number": 1,
+    "default_offset_number": 1,
+    "tool_nose_radius": 0.8,
+    "default_tool_type": "External Turning Tool"
+  },
+  "simulation": {
+    "default_speed": 1.0,
+    "maximum_speed": 4.0,
+    "minimum_speed": 0.25,
+    "frame_rate": 30
+  },
+  "controller": {
+    "name": "FANUC 0i Mate-TD",
+    "display_theme": "FANUC_GREEN",
+    "show_program_highlight": true,
+    "show_machine_coordinates": true,
+    "show_alarm_status": true
+  },
+  "limitations": {
+    "direct_machine_connection": false,
+    "industrial_machine_control": false,
+    "unverified_m_codes": "WARNING",
+    "unsupported_g_codes": "ERROR"
+  }
+}
+
