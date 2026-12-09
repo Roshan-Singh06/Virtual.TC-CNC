@@ -11,9 +11,7 @@ class BatliboiMachine:
 
     def __init__(self, settings_path=None):
 
-        self.settings = self.load_settings(
-            settings_path
-        )
+        self.settings = self.load_settings(settings_path)
 
         self.name = self.settings["machine"]["manufacturer"]
 
@@ -33,17 +31,17 @@ class BatliboiMachine:
 
         self.coolant = False
 
-        self.stock_diameter = self.settings[
-            "stock"
-        ]["default_diameter"]
+        self.stock_diameter = self.settings["stock"]["default_diameter"]
 
-        self.stock_length = self.settings[
-            "stock"
-        ]["default_length"]
+        self.stock_length = self.settings["stock"]["default_length"]
 
         self.machine_ready = True
 
-    def load_settings(self, settings_path):
+    # -----------------------------------------
+    # LOAD MACHINE SETTINGS
+    # -----------------------------------------
+
+    def load_settings(self, settings_path=None):
 
         if settings_path is None:
 
@@ -56,6 +54,10 @@ class BatliboiMachine:
         with open(settings_path, "r", encoding="utf-8") as file:
 
             return json.load(file)
+
+    # -----------------------------------------
+    # TOOL SELECTION
+    # -----------------------------------------
 
     def select_tool(self, number):
 
@@ -71,11 +73,21 @@ class BatliboiMachine:
 
         self.selected_tool = tool
 
+        self.controller.alarm = None
+
         return True
+
+    # -----------------------------------------
+    # COOLANT CONTROL
+    # -----------------------------------------
 
     def set_coolant(self, enabled):
 
         self.coolant = bool(enabled)
+
+    # -----------------------------------------
+    # STOCK DIMENSIONS
+    # -----------------------------------------
 
     def set_stock(self, diameter, length):
 
@@ -89,6 +101,10 @@ class BatliboiMachine:
 
         self.stock_length = float(length)
 
+    # -----------------------------------------
+    # SPINDLE UPDATE
+    # -----------------------------------------
+
     def update_spindle(self, delta_time=0.033):
 
         diameter = self.stock_diameter
@@ -100,15 +116,21 @@ class BatliboiMachine:
 
         self.spindle.animate(delta_time)
 
+    # -----------------------------------------
+    # EMERGENCY STOP
+    # -----------------------------------------
+
     def emergency_stop(self):
 
-        self.controller.press_button(
-            "EMERGENCY STOP"
-        )
+        self.controller.press_button("EMERGENCY STOP")
 
         self.spindle.stop()
 
         self.coolant = False
+
+    # -----------------------------------------
+    # MACHINE RESET
+    # -----------------------------------------
 
     def reset(self):
 
@@ -118,33 +140,40 @@ class BatliboiMachine:
 
         self.coolant = False
 
+    # -----------------------------------------
+    # MACHINE STATUS
+    # -----------------------------------------
+
     def get_machine_status(self):
 
         return {
 
-          
-def get_machine_status(self):
+            "machine": self.name,
 
-    return {
+            "controller_name": self.controller_name,
 
-        "machine": self.name,
+            "ready": self.machine_ready,
 
-        "controller_name": self.controller_name,
+            "stock_diameter": self.stock_diameter,
 
-        "ready": self.machine_ready,
+            "stock_length": self.stock_length,
 
-        "stock_diameter": self.stock_diameter,
+            "tool": (
+                self.selected_tool.name
+                if self.selected_tool
+                else "NONE"
+            ),
 
-        "stock_length": self.stock_length,
+            "tool_number": (
+                self.selected_tool.number
+                if self.selected_tool
+                else 0
+            ),
 
-        "tool": self.selected_tool.name
-        if self.selected_tool else "NONE",
+            "coolant": self.coolant,
 
-        "coolant": self.coolant,
+            "spindle": self.spindle.status(),
 
-        "spindle": self.spindle.status(),
+            "controller": self.controller.status()
 
-        "controller": self.controller.status()
-
-    }
-
+        }
