@@ -1,1 +1,64 @@
 
+{
+  "M00": {
+    "name": "Program Stop",
+    "description": "Stops program execution.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M01": {
+    "name": "Optional Stop",
+    "description": "Stops execution when optional stop is enabled.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M02": {
+    "name": "Program End",
+    "description": "Terminates the program.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M03": {
+    "name": "Spindle Clockwise",
+    "description": "Starts spindle clockwise.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M04": {
+    "name": "Spindle Counterclockwise",
+    "description": "Starts spindle counterclockwise.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M05": {
+    "name": "Spindle Stop",
+    "description": "Stops spindle rotation.",
+    "implemented": true,
+    "machine_specific": false
+  },
+  "M07": {
+    "name": "Auxiliary Coolant",
+    "description": "Auxiliary coolant command; physical function requires machine verification.",
+    "implemented": true,
+    "machine_specific": true
+  },
+  "M08": {
+    "name": "Coolant On",
+    "description": "Activates simulated coolant.",
+    "implemented": true,
+    "machine_specific": true
+  },
+  "M09": {
+    "name": "Coolant Off",
+    "description": "Deactivates simulated coolant.",
+    "implemented": true,
+    "machine_specific": true
+  },
+  "M30": {
+    "name": "Program End and Rewind",
+    "description": "Ends the program and requests rewind.",
+    "implemented": true,
+    "machine_specific": false
+  }
+}
+
