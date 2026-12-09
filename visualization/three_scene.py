@@ -110,6 +110,10 @@ function makeStock(){
  const geo=new THREE.LatheGeometry(pts,96);geo.computeVertexNormals();
  const mesh=new THREE.Mesh(geo,mat(0x9aa7b0,.88,.22));mesh.castShadow=true;mesh.receiveShadow=true;stockGroup.add(mesh);
  const ringGeo=new THREE.TorusGeometry(R,.65,8,80);const ring=new THREE.Mesh(ringGeo,mat(0xc7d1d7,.9,.2));ring.rotation.x=Math.PI/2;ring.position.y=0;stockGroup.add(ring);
+ // A narrow axial witness stripe makes spindle rotation visibly readable.
+ const stripePts=[];for(let i=0;i<=profileN;i++){const y=-L+(L*i/profileN);const a=.28;stripePts.push(new THREE.Vector3((radii[i]+.18)*Math.cos(a),y,(radii[i]+.18)*Math.sin(a)));}
+ const stripeGeo=new THREE.BufferGeometry().setFromPoints(stripePts);
+ stockGroup.add(new THREE.Line(stripeGeo,new THREE.LineBasicMaterial({color:0x26343d,transparent:true,opacity:.95})));
 }
 makeStock();
 const toolGroup=new THREE.Group();scene.add(toolGroup);
@@ -140,7 +144,7 @@ function renderStep(){if(!motions.length){document.getElementById('empty').style
  document.getElementById('progress').textContent=Math.round(((seg+t)/motions.length)*100)+'%';
  document.getElementById('status').textContent=(cut?'● CUTTING  ':'○ RAPID  ')+(m.description||m.mode||'Motion')+'  ·  Z '+z.toFixed(2)+' mm';
 }
-function advance(dt){if(!playing||!motions.length)return;const m=motions[seg],p=posAt(seg);const dist=Math.hypot((m.x-p.x)/2,m.z-p.z);const feed=Math.max(1,Number(m.feed)||500);const duration=Math.max(.12,Math.min(2.2,dist/(feed*1.8)))/speed;t+=dt/duration;if(t>=1){applyRemoval(m,p);seg++;t=0;if(seg>=motions.length){seg=motions.length-1;t=1;playing=false;document.getElementById('play').textContent='↻ REPLAY';rebuildForProgress(seg);}}renderStep();}
+function advance(dt){if(!playing||!motions.length)return;const m=motions[seg],p=posAt(seg);const dist=Math.hypot((m.x-p.x)/2,m.z-p.z);const feed=Math.max(1,Number(m.feed)||500);const duration=Math.max(.12,Math.min(2.2,dist/(feed*1.8)))/speed;t+=dt/duration;if(t>=1){applyRemoval(m,p);makeStock();seg++;t=0;if(seg>=motions.length){seg=motions.length-1;t=1;playing=false;document.getElementById('play').textContent='↻ REPLAY';}}renderStep();}
 function reset(){seg=0;t=0;playing=false;radii.fill(R);makeStock();document.getElementById('play').textContent='▶ PLAY';renderStep();}
 document.getElementById('play').onclick=()=>{if(!motions.length)return;if(seg===motions.length-1&&t>=1)reset();playing=!playing;document.getElementById('play').textContent=playing?'Ⅱ PAUSE':'▶ PLAY';};
 document.getElementById('reset').onclick=reset;
